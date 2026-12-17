@@ -56,3 +56,33 @@ Regla: solo se puede atender a quien ya llegó.
 `node src/simulacion.js` dio el mismo orden (Lola, Toby, Rocky, Max, Mía, Nala), las mismas horas y los mismos promedios (12,50 y 43,75). **Coinciden**, por lo que no hubo error que documentar.
 
 Observación: aunque Lola es "general", se atiende primero porque a las 08:00 es la única que ha llegado; la prioridad solo actúa entre mascotas que ya están en la sala.
+
+---
+
+## MiniReto 7 – Deshacer y rehacer
+
+### Pila: ¿nodos o arreglo?
+La construí **con nodos** (`src/Pila.js`). Con nodos, `apilar` y `desapilar` solo mueven el `tope`, así que son O(1) siempre; un arreglo es O(1) *amortizado*, porque a veces debe copiarse al crecer. Además reutiliza la clase `Nodo` del motor. `apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio` son O(1).
+
+### Editor
+`src/Editor.js` envuelve al `RegistroClinico` con `agregar`, `eliminar`, `deshacer` y `rehacer`. Cada acción se guarda como un objeto con `descripcion`, `aplicar()` y `revertir()`:
+- **agregar** → revertir = eliminar esa misma atención.
+- **eliminar** → guarda la posición; revertir = insertarla de nuevo en esa posición.
+
+Al deshacer, la acción pasa a la pila de rehacer. **Toda acción nueva vacía la pila de rehacer.**
+
+### Prueba de la secuencia (`node pruebas/editor.js`)
+Pilas escritas de la base al tope.
+
+| # | Paso | Historial de Lola | Pila deshacer | Pila rehacer |
+|---|---|---|---|---|
+| 1 | agregar A | A | [+A] | [] |
+| 2 | agregar B | A, B | [+A, +B] | [] |
+| 3 | eliminar A | B | [+A, +B, −A] | [] |
+| 4 | deshacer | A, B | [+A, +B] | [−A] |
+| 5 | deshacer | A | [+A] | [−A, +B] |
+| 6 | rehacer | A, B | [+A, +B] | [−A] |
+| 7 | agregar C | A, B, C | [+A, +B, +C] | [] ← se vació |
+| 8 | rehacer | A, B, C | [+A, +B, +C] | [] |
+
+El programa verificó el historial en cada paso (todo **OK**). El último `rehacer` no hace nada porque `agregar C` vació la pila de rehacer: la acción "eliminar A" se perdió, y es lo correcto, porque rehacerla después de C cambiaría una historia que ya no existe.

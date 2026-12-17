@@ -1,10 +1,13 @@
 const { Nodo } = require("./Nodo");
 
-/* Pila (LIFO): guarda las acciones del Editor. La última acción es la primera en deshacerse. */
+/* Pila (LIFO) construida con nodos.
+   Decisión: con nodos, apilar y desapilar son O(1) SIEMPRE (solo se mueve el tope),
+   sin copias por redimensionamiento como puede ocurrir en un arreglo; además reutiliza
+   la clase Nodo del motor. */
 class Pila {
     constructor() {
         this.tope = null;
-        this.tamaño = 0;
+        this.cantidad = 0;
     }
 
     /* O(1) */
@@ -12,15 +15,15 @@ class Pila {
         const nuevoNodo = new Nodo(dato);
         nuevoNodo.siguiente = this.tope;
         this.tope = nuevoNodo;
-        this.tamaño++;
+        this.cantidad++;
     }
 
-    /* O(1) */
+    /* O(1). Devuelve null si está vacía. */
     desapilar() {
         if (this.estaVacia()) return null;
         const dato = this.tope.dato;
         this.tope = this.tope.siguiente;
-        this.tamaño--;
+        this.cantidad--;
         return dato;
     }
 
@@ -29,8 +32,25 @@ class Pila {
         return this.estaVacia() ? null : this.tope.dato;
     }
 
+    /* O(1) */
     estaVacia() {
-        return this.tamaño === 0;
+        return this.cantidad === 0;
+    }
+
+    /* O(1) */
+    tamanio() {
+        return this.cantidad;
+    }
+
+    /* O(n): solo para mostrar el estado (del tope hacia abajo). */
+    aArreglo() {
+        const datos = [];
+        let actual = this.tope;
+        while (actual !== null) {
+            datos.push(actual.dato);
+            actual = actual.siguiente;
+        }
+        return datos;
     }
 }
 
