@@ -26,36 +26,45 @@ Nodo 2                    Nodo3                  null
 
 `src/Recepcion.js` tiene dos colas FIFO: `urgencias` y `generales`. `llamarSiguiente()` atiende primero las urgencias y, solo si no hay, las generales.
 
-### Datos de la mañana
+### Datos de la mañana (sábado)
 
-| Mascota | Llega | Tipo | Duración |
+Cada atención dura 20 minutos y hay un solo consultorio. Política: urgencias antes que generales; dentro de cada tipo, orden de llegada.
+
+| Hora | Mascota | Tipo | Motivo |
 |---|---|---|---|
-| Lola | 08:00 | General | 20 min |
-| Max | 08:05 | General | 15 min |
-| Toby | 08:10 | Urgencia | 25 min |
-| Mía | 08:15 | General | 10 min |
-| Rocky | 08:30 | Urgencia | 20 min |
-| Nala | 08:40 | General | 15 min |
+| 8:00 | Toby | General | Control de vacunas |
+| 8:05 | Max | General | Revisión de piel |
+| 8:10 | Luna | Urgencia | Intoxicación |
+| 8:20 | Simón | General | Corte de uñas |
+| 8:25 | Kira | Urgencia | Herida en pata |
+| 8:40 | Nala | General | Desparasitación |
+| 9:00 | Rocky | Urgencia | Dificultad para respirar |
 
 ### Cálculo manual (antes de programar)
 
 Regla: solo se puede atender a quien ya llegó.
 
-1. **08:00** – Solo ha llegado Lola → se atiende de 08:00 a 08:20. Espera 0.
-2. **08:20** – En sala: Max (G), Toby (U), Mía (G). Urgencia primero → **Toby** 08:20–08:45. Espera 10.
-3. **08:45** – En sala: Max, Mía, Rocky (U, llegó 08:30), Nala (G, 08:40) → **Rocky** 08:45–09:05. Espera 15.
-4. **09:05** – Sin urgencias. Generales en orden de llegada → **Max** 09:05–09:20. Espera 60.
-5. **09:20** – **Mía** 09:20–09:30. Espera 65.
-6. **09:30** – **Nala** 09:30–09:45. Espera 50.
+| # | Consultorio libre | En sala en ese momento | Se atiende | Inicio–fin | Espera |
+|---|---|---|---|---|---|
+| 1 | 8:00 | Toby | **Toby** (única que ha llegado) | 8:00–8:20 | 0 |
+| 2 | 8:20 | Max (G), Luna (U), Simón (G) | **Luna** (urgencia) | 8:20–8:40 | 10 |
+| 3 | 8:40 | Max, Simón, Kira (U), Nala (G) | **Kira** (urgencia) | 8:40–9:00 | 15 |
+| 4 | 9:00 | Max, Simón, Nala, Rocky (U, llega justo a las 9:00) | **Rocky** (urgencia) | 9:00–9:20 | 0 |
+| 5 | 9:20 | Max, Simón, Nala | **Max** (general más antigua) | 9:20–9:40 | 75 |
+| 6 | 9:40 | Simón, Nala | **Simón** | 9:40–10:00 | 80 |
+| 7 | 10:00 | Nala | **Nala** | 10:00–10:20 | 80 |
 
-- Promedio urgencias: (10 + 15) / 2 = **12,5 min**
-- Promedio generales: (0 + 60 + 65 + 50) / 4 = **43,75 min**
+- Promedio urgencias: (10 + 15 + 0) / 3 = **8,33 min**
+- Promedio generales: (0 + 75 + 80 + 80) / 4 = **58,75 min**
 
 ### Comparación con el programa
 
-`node src/simulacion.js` dio el mismo orden (Lola, Toby, Rocky, Max, Mía, Nala), las mismas horas y los mismos promedios (12,50 y 43,75). **Coinciden**, por lo que no hubo error que documentar.
+`node src/simulacion.js` dio el mismo orden (Toby, Luna, Kira, Rocky, Max, Simón, Nala), las mismas horas y los mismos promedios (8,33 y 58,75). **Coinciden**, por lo que no hubo error que documentar.
 
-Observación: aunque Lola es "general", se atiende primero porque a las 08:00 es la única que ha llegado; la prioridad solo actúa entre mascotas que ya están en la sala.
+Observaciones:
+- Toby es "general", pero se atiende primero porque a las 8:00 es el único que ha llegado: la prioridad solo actúa entre mascotas que ya están en la sala.
+- Rocky llega a las 9:00, el mismo minuto en que el consultorio queda libre. El programa primero registra las llegadas de ese minuto y luego llama al siguiente, así que Rocky entra sin esperar. Si se llamara antes de registrar la llegada, habría entrado Max: el orden de esos dos pasos importa.
+- La política tiene un costo: las consultas generales esperan en promedio 58,75 min, siete veces más que las urgencias.
 
 ---
 
@@ -93,7 +102,7 @@ El programa verificó el historial en cada paso (todo **OK**). El último `rehac
 
 `src/simulacion.js` ahora usa la recepción con urgencias y registra cada atención terminada **a través del `Editor`** (nunca directo en el registro).
 
-**Error de la recepcionista:** la "Vacuna antirrábica" de Max se registró en Mía. Al terminar la atención el sistema revisa la última atención de esa mascota y, como Mía no fue la atendida, lo detecta, hace `editor.deshacer()` y registra la atención en Max. El historial final de Mía no tiene la vacuna.
+**Error de la recepcionista:** la "Revisión de piel" de Max se registró en Simón. Al terminar la atención el sistema revisa la última atención de esa mascota y, como Simón no era el atendido, lo detecta, hace `editor.deshacer()` y registra la atención en Max. El historial final de Simón solo tiene su "Corte de uñas".
 
 **Validación de seguridad:** `recepcion.llamarSiguiente()` con la sala vacía muestra "La sala de espera está vacía" y devuelve `null`; el programa sigue.
 
@@ -237,7 +246,7 @@ Se organizó `src/` en `estructuras/` (Nodo, ListaEnlazada, Cola, Pila) y `domin
 | 3. Corregir el historial | Búsqueda, inserción y eliminación seguras | La misma lista: buscar y eliminar devuelven `null` si no encuentran, en lugar de fallar |
 | 4. Patitas v0.1 | `RegistroClinico` y reporte | Un mapa de nombre → lista: acceso directo a la mascota y su historial en orden |
 | 5. La sala de espera | `Cola` | Cola FIFO: el orden de llegada es justo y encolar/desencolar son O(1) |
-| 6. Urgencias primero | `Recepcion` y simulación por tiempo | Dos colas: una prioridad simple sin perder el orden de llegada dentro de cada tipo |
+| 6. Urgencias primero | `Recepcion` y simulación por tiempo (mañana del sábado: 8,33 min de espera en urgencias y 58,75 en generales) | Dos colas: una prioridad simple sin perder el orden de llegada dentro de cada tipo |
 | 7. Deshacer y rehacer | `Pila` y `Editor` | Pila LIFO: lo último que se hizo es lo primero que se deshace |
 | 8. Patitas v0.2 | Simulación completa con editor y validación de sala vacía | Integración: cola para atender, pila para corregir, lista para registrar |
 | 9. Catálogo anidado | Recursión sobre la jerarquía | Árbol + recursión: el catálogo tiene profundidad variable, y la recursión se adapta sin cambiar código |

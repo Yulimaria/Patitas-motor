@@ -1,20 +1,24 @@
-/* Llegadas de la mañana en Patitas (hora, duración en minutos, costo y prioridad). */
+/* Mañana del sábado (MiniReto 6): cada atención dura 20 minutos y hay un solo consultorio. */
 const llegadasManiana = [
-    { mascota: "Lola",  llegada: "08:00", motivo: "Revisión general",          duracion: 20, costo: 60000,  urgente: false },
-    { mascota: "Max",   llegada: "08:05", motivo: "Vacuna antirrábica",        duracion: 15, costo: 70000,  urgente: false },
-    { mascota: "Toby",  llegada: "08:10", motivo: "Ingesta de objeto extraño", duracion: 25, costo: 120000, urgente: true  },
-    { mascota: "Mía",   llegada: "08:15", motivo: "Corte de uñas",             duracion: 10, costo: 20000,  urgente: false },
-    { mascota: "Rocky", llegada: "08:30", motivo: "Herida en la pata",         duracion: 20, costo: 90000,  urgente: true  },
-    { mascota: "Nala",  llegada: "08:40", motivo: "Control de peso",           duracion: 15, costo: 40000,  urgente: false },
+    { mascota: "Toby",  llegada: "08:00", motivo: "Control de vacunas",      duracion: 20, costo: 45000,  urgente: false },
+    { mascota: "Max",   llegada: "08:05", motivo: "Revisión de piel",        duracion: 20, costo: 60000,  urgente: false },
+    { mascota: "Luna",  llegada: "08:10", motivo: "Intoxicación",            duracion: 20, costo: 150000, urgente: true  },
+    { mascota: "Simón", llegada: "08:20", motivo: "Corte de uñas",           duracion: 20, costo: 20000,  urgente: false },
+    { mascota: "Kira",  llegada: "08:25", motivo: "Herida en pata",          duracion: 20, costo: 90000,  urgente: true  },
+    { mascota: "Nala",  llegada: "08:40", motivo: "Desparasitación",         duracion: 20, costo: 35000,  urgente: false },
+    { mascota: "Rocky", llegada: "09:00", motivo: "Dificultad para respirar", duracion: 20, costo: 180000, urgente: true  },
 ];
 
 const mascotas = [
     { nombre: "Lola",  especie: "Gata",  tutor: "Ana" },
-    { nombre: "Max",   especie: "Perro", tutor: "Carlos" },
-    { nombre: "Toby",  especie: "Perro", tutor: "Lucía" },
     { nombre: "Mía",   especie: "Gata",  tutor: "Pedro" },
-    { nombre: "Rocky", especie: "Perro", tutor: "Sofía" },
+    { nombre: "Toby",  especie: "Perro", tutor: "Lucía" },
+    { nombre: "Max",   especie: "Perro", tutor: "Carlos" },
+    { nombre: "Luna",  especie: "Gata",  tutor: "Valentina" },
+    { nombre: "Simón", especie: "Gato",  tutor: "Andrés" },
+    { nombre: "Kira",  especie: "Perra", tutor: "Daniela" },
     { nombre: "Nala",  especie: "Gata",  tutor: "Julián" },
+    { nombre: "Rocky", especie: "Perro", tutor: "Sofía" },
 ];
 
 /* Atenciones anteriores (historial previo). */

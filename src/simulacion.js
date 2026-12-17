@@ -81,7 +81,7 @@ function crearRegistro() {
 
 /* Simulación completa (v0.2): cada atención terminada se registra a través del Editor.
    Con la atención de "mascotaConError" la recepcionista se equivoca de mascota. */
-function simulacionCompleta({ fecha = "2026-12-17", mascotaConError = "Max", mascotaEquivocada = "Mía", mostrar = true } = {}) {
+function simulacionCompleta({ fecha = "2026-12-17", mascotaConError = "Max", mascotaEquivocada = "Simón", mostrar = true } = {}) {
     const registro = crearRegistro();
     const editor = new Editor(registro);
 
@@ -95,7 +95,7 @@ function simulacionCompleta({ fecha = "2026-12-17", mascotaConError = "Max", mas
             /* Detección: la última atención de esa mascota no corresponde a quien se atendió */
             const ultima = registro.historial(mascotaEquivocada).cola.dato;
             if (ultima === atencion && mascotaEquivocada !== turno.mascota) {
-                if (mostrar) console.log(`   🔎 Detectado: ${mascotaEquivocada} no fue atendida en este turno. Se deshace.`);
+                if (mostrar) console.log(`   🔎 Detectado: ${mascotaEquivocada} no es la mascota atendida en este turno. Se deshace.`);
                 editor.deshacer();
             }
         }
