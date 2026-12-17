@@ -180,3 +180,44 @@ Si `precioPaquete` multiplicara por 0,9 en cada nivel, en Cirugías pasaría est
 - Cirugías: (450.000 + 873.000 + 540.000) × 0,9 = 1.863.000 × 0,9 = **1.676.700**
 
 El valor correcto es 2.020.000 × 0,9 = **1.818.000**. La diferencia (141.300) aparece porque los servicios de las subcategorías reciben el descuento dos veces (0,9 × 0,9 = 0,81, es decir, 19 %). Cuanto más profundo está un servicio, más descuento acumula: en todo el catálogo el error da $2.066.580 en vez de $2.466.000. El descuento es una regla del paquete completo, no de cada nivel; por eso se calcula la suma recursiva primero y se descuenta una sola vez al final.
+
+---
+
+## MiniReto 11 – El historial recursivo
+
+Se agregaron a `ListaEnlazada` los métodos `tamanioRecursivo()`, `costoTotalRecursivo()`, `buscarRecursivo(condicion)` e `imprimirAlReves()`. Cada uno usa una función auxiliar que recibe un nodo: caso base `nodo === null`, reducción `nodo.siguiente`.
+
+### ¿Por qué `imprimirAlReves` no necesita arreglos ni pilas?
+El auxiliar **primero** se llama con `nodo.siguiente` y **después** imprime su nodo. Cada llamada queda "esperando" en la pila de llamadas de JavaScript hasta que se llega a `null`. Entonces las llamadas terminan en orden inverso (LIFO): la última en entrar (la atención más reciente) es la primera en imprimir. La pila de llamadas hace el trabajo de una pila explícita.
+
+### Recursivo vs iterativo (`node pruebas/recursion.js`)
+Con los historiales de Lola (3 atenciones), Toby (2) y Mía (1), las versiones recursiva e iterativa dieron el mismo tamaño, el mismo costo total y la misma búsqueda: **todas OK**.
+
+### Prueba con 100.000 atenciones
+`tamanio()` (iterativo) devolvió 100000 sin problema, pero `tamanioRecursivo()` falló con:
+
+```
+RangeError: Maximum call stack size exceeded
+```
+
+Cada llamada recursiva ocupa un marco en la pila de llamadas mientras espera a la siguiente, así que la memoria es **O(n)**. La pila de Node tiene un tamaño fijo y se llena con unos 10.000–15.000 marcos (el número exacto varía entre ejecuciones). La versión iterativa usa solo una variable `actual`: memoria **O(1)**.
+
+### Complejidad
+
+| Operación | Iterativa: tiempo | Iterativa: memoria | Recursiva: tiempo | Recursiva: memoria |
+|---|---|---|---|---|
+| tamaño | O(1) (contador `cantidad`) | O(1) | O(n) | O(n) |
+| costo total | O(n) | O(1) | O(n) | O(n) |
+| buscar | O(n) | O(1) | O(n) | O(n) |
+| imprimir al revés | O(n) con una pila o arreglo auxiliar | O(n) | O(n) | O(n) (pila de llamadas) |
+
+### Versión oficial en el motor
+
+| Operación | Oficial | Por qué |
+|---|---|---|
+| `tamanio()` | Iterativa (contador) | O(1) en tiempo y memoria; la recursiva recorre toda la lista y desborda con listas grandes |
+| `costoTotal()` | Iterativa | Mismo tiempo, pero memoria O(1) y no falla con 100.000 atenciones |
+| `buscar()` | Iterativa | Igual razón: un historial largo no debe tumbar el sistema |
+| `imprimirAlReves()` | Recursiva | Es la más clara y los historiales reales de una mascota son cortos (decenas de atenciones); si creciera mucho, se cambiaría por una versión con `Pila` |
+
+Las versiones recursivas se mantienen en el código con fines didácticos y para comprobar resultados.

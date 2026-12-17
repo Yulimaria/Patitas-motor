@@ -93,6 +93,41 @@ class ListaEnlazada {
         return total;
     }
 
+    /* ---------- MiniReto 11: versiones recursivas (cada una usa un auxiliar que recibe un nodo) ---------- */
+
+    /* Tiempo O(n), memoria O(n) por la pila de llamadas. */
+    tamanioRecursivo() {
+        const contar = (nodo) => (nodo === null ? 0 : 1 + contar(nodo.siguiente));
+        return contar(this.cabeza);
+    }
+
+    /* Tiempo O(n), memoria O(n). */
+    costoTotalRecursivo() {
+        const sumar = (nodo) => (nodo === null ? 0 : (nodo.dato.costo || 0) + sumar(nodo.siguiente));
+        return sumar(this.cabeza);
+    }
+
+    /* Tiempo O(n), memoria O(n). Se detiene en cuanto encuentra. */
+    buscarRecursivo(condicion) {
+        const buscarDesde = (nodo) => {
+            if (nodo === null) return null;
+            if (condicion(nodo.dato)) return nodo.dato;
+            return buscarDesde(nodo.siguiente);
+        };
+        return buscarDesde(this.cabeza);
+    }
+
+    /* Imprime de la más reciente a la más antigua sin arreglos ni pilas explícitas:
+       primero baja hasta el final y luego imprime al ir regresando. */
+    imprimirAlReves(formato = (a) => `${a.fecha} | ${a.motivo}`) {
+        const imprimirDesde = (nodo) => {
+            if (nodo === null) return;
+            imprimirDesde(nodo.siguiente);   /* primero los más recientes */
+            console.log("  " + formato(nodo.dato));
+        };
+        imprimirDesde(this.cabeza);
+    }
+
     /* O(n): recorre desde la cabeza hasta encontrar null. */
     aArreglo() {
         const datos = [];
