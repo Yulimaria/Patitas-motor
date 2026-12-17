@@ -86,3 +86,25 @@ Pilas escritas de la base al tope.
 | 8 | rehacer | A, B, C | [+A, +B, +C] | [] |
 
 El programa verificó el historial en cada paso (todo **OK**). El último `rehacer` no hace nada porque `agregar C` vació la pila de rehacer: la acción "eliminar A" se perdió, y es lo correcto, porque rehacerla después de C cambiaría una historia que ya no existe.
+
+---
+
+## MiniReto 8 – Patitas v0.2
+
+`src/simulacion.js` ahora usa la recepción con urgencias y registra cada atención terminada **a través del `Editor`** (nunca directo en el registro).
+
+**Error de la recepcionista:** la "Vacuna antirrábica" de Max se registró en Mía. Al terminar la atención el sistema revisa la última atención de esa mascota y, como Mía no fue la atendida, lo detecta, hace `editor.deshacer()` y registra la atención en Max. El historial final de Mía no tiene la vacuna.
+
+**Validación de seguridad:** `recepcion.llamarSiguiente()` con la sala vacía muestra "La sala de espera está vacía" y devuelve `null`; el programa sigue.
+
+### Estructuras del motor
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+|---|---|---|---|
+| `Nodo` | — (pieza base) | Guarda un dato y la referencia al siguiente | crear O(1) |
+| `ListaEnlazada` | Secuencial | Historial clínico de cada mascota | `agregarAlFinal` O(1), `agregarAlInicio` O(1), `buscar` O(n), `eliminar` O(n), `insertarEn` O(n), `costoTotal` O(n) |
+| `Cola` | FIFO | Colas de la sala de espera | `encolar` O(1), `desencolar` O(1), `verFrente` O(1) |
+| `Recepcion` | FIFO con prioridad (2 colas) | Urgencias antes que generales | `registrarLlegada` O(1), `llamarSiguiente` O(1) |
+| `Pila` | LIFO | Pilas de deshacer y rehacer | `apilar` O(1), `desapilar` O(1), `verTope` O(1) |
+| `Editor` | LIFO (2 pilas) | Corrige registros del historial | `agregar` O(1), `eliminar` O(n), `deshacer`/`rehacer` O(n) en el peor caso (buscan en la lista) |
+| `RegistroClinico` | Mapa de listas | Todas las mascotas y sus historiales | `obtener` O(1), `agregarAtencion` O(1) |

@@ -1,5 +1,7 @@
 const { Recepcion } = require("./Recepcion");
-const { llegadasManiana } = require("./datos");
+const { RegistroClinico } = require("./RegistroClinico");
+const { Editor } = require("./Editor");
+const { llegadasManiana, mascotas, historialPrevio } = require("./datos");
 
 /* ---------- Utilidades de hora ---------- */
 const aMinutos = (hora) => {
@@ -67,11 +69,57 @@ function imprimirReporte(reporte) {
     console.log(`Espera promedio generales: ${promedio(gen).toFixed(2)} min`);
 }
 
-module.exports = { simularManiana, imprimirReporte, aHora, aMinutos };
+/* Crea el registro con las mascotas y su historial previo. */
+function crearRegistro() {
+    const registro = new RegistroClinico();
+    for (const m of mascotas) registro.registrarMascota(m.nombre, m.especie, m.tutor);
+    for (const [nombre, atenciones] of Object.entries(historialPrevio)) {
+        for (const a of atenciones) registro.agregarAtencion(nombre, a);
+    }
+    return registro;
+}
+
+/* Simulación completa (v0.2): cada atención terminada se registra a través del Editor.
+   Con la atención de "mascotaConError" la recepcionista se equivoca de mascota. */
+function simulacionCompleta({ fecha = "2026-12-17", mascotaConError = "Max", mascotaEquivocada = "Mía", mostrar = true } = {}) {
+    const registro = crearRegistro();
+    const editor = new Editor(registro);
+
+    const alTerminar = (turno) => {
+        const atencion = { motivo: turno.motivo, fecha, veterinario: "Dra. Ríos", costo: turno.costo };
+
+        if (turno.mascota === mascotaConError) {
+            /* Error de la recepcionista: registra en la mascota equivocada */
+            editor.agregar(mascotaEquivocada, atencion);
+            if (mostrar) console.log(`   ❌ Error: "${atencion.motivo}" se registró en ${mascotaEquivocada}`);
+            /* Detección: la última atención de esa mascota no corresponde a quien se atendió */
+            const ultima = registro.historial(mascotaEquivocada).cola.dato;
+            if (ultima === atencion && mascotaEquivocada !== turno.mascota) {
+                if (mostrar) console.log(`   🔎 Detectado: ${mascotaEquivocada} no fue atendida en este turno. Se deshace.`);
+                editor.deshacer();
+            }
+        }
+        editor.agregar(turno.mascota, atencion);
+        if (mostrar) console.log(`   📝 ${turno.mascota}: "${atencion.motivo}" registrada en su historial`);
+    };
+
+    const { reporte, recepcion } = simularManiana(llegadasManiana, { alTerminar, mostrar });
+    return { reporte, recepcion, registro, editor };
+}
+
+module.exports = { simularManiana, imprimirReporte, simulacionCompleta, crearRegistro, aHora, aMinutos };
 
 /* Solo se ejecuta si se corre directamente: node src/simulacion.js */
 if (require.main === module) {
     console.log("\n===== MAÑANA EN PATITAS =====\n");
-    const { reporte } = simularManiana(llegadasManiana);
+    const { reporte, recepcion, registro } = simulacionCompleta();
+
+    console.log("\n--- Validación de seguridad: llamar con la sala vacía ---");
+    recepcion.llamarSiguiente();
+
     imprimirReporte(reporte);
+    console.log("\n===== HISTORIAL ACTUALIZADO DE LAS MASCOTAS ATENDIDAS =====");
+    registro.imprimirHistoriales(reporte.map((r) => r.mascota));
 }
+
+
