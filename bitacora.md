@@ -22,22 +22,37 @@ Nodo 2                    Nodo3                  null
 
 ---
 
-## Mini reto 2 – v0.2: simulación de una mañana en Patitas
+## MiniReto 6 – Urgencias primero
 
-En `src/simulacion.js` las mascotas llegan a la sala de espera (cola), se atienden en orden de llegada y cada atención terminada se registra en su historial **a través del `Editor`**.
+`src/Recepcion.js` tiene dos colas FIFO: `urgencias` y `generales`. `llamarSiguiente()` atiende primero las urgencias y, solo si no hay, las generales.
 
-**Error simulado:** la atención de Max se registró en el historial de Lola. El sistema comparó la última atención de Lola con la mascota realmente atendida, detectó el error, usó `editor.deshacer()` (sacó la acción de la pila y eliminó el último nodo del historial de Lola) y registró la atención en Max.
+### Datos de la mañana
 
-**Validación de seguridad:** al llamar al siguiente con la sala vacía, `llamarSiguiente()` muestra un aviso y devuelve `null` en lugar de fallar.
-
-### Estructuras del motor
-
-| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+| Mascota | Llega | Tipo | Duración |
 |---|---|---|---|
-| Nodo | — (bloque base) | Guarda un dato y la referencia al siguiente | Crear: O(1) |
-| Lista enlazada (`ListaEnlazada`) | Secuencial | Historial clínico de cada mascota en orden cronológico | `agregarAlFinal` O(1), `agregarAlInicio` O(1), `eliminarUltimo` O(n), recorrer O(n) |
-| Cola (`Cola`) | FIFO | Sala de espera: el primero que llega es el primero en ser atendido | `encolar` O(1), `desencolar` O(1), `verFrente` O(1) |
-| Pila (`Pila`) | LIFO | Acciones del `Editor`: la última acción es la primera que se deshace | `apilar` O(1), `desapilar` O(1), `verTope` O(1) |
-| Editor (`Editor`) | LIFO (usa una pila) | Registra atenciones en el historial y permite deshacer errores | `registrarAtencion` O(1), `deshacer` O(n) por `eliminarUltimo` |
+| Lola | 08:00 | General | 20 min |
+| Max | 08:05 | General | 15 min |
+| Toby | 08:10 | Urgencia | 25 min |
+| Mía | 08:15 | General | 10 min |
+| Rocky | 08:30 | Urgencia | 20 min |
+| Nala | 08:40 | General | 15 min |
 
-**Conclusión:** cada estructura resuelve un problema distinto: la cola respeta el orden de llegada, la pila permite corregir el último cambio y la lista conserva el historial en secuencia.
+### Cálculo manual (antes de programar)
+
+Regla: solo se puede atender a quien ya llegó.
+
+1. **08:00** – Solo ha llegado Lola → se atiende de 08:00 a 08:20. Espera 0.
+2. **08:20** – En sala: Max (G), Toby (U), Mía (G). Urgencia primero → **Toby** 08:20–08:45. Espera 10.
+3. **08:45** – En sala: Max, Mía, Rocky (U, llegó 08:30), Nala (G, 08:40) → **Rocky** 08:45–09:05. Espera 15.
+4. **09:05** – Sin urgencias. Generales en orden de llegada → **Max** 09:05–09:20. Espera 60.
+5. **09:20** – **Mía** 09:20–09:30. Espera 65.
+6. **09:30** – **Nala** 09:30–09:45. Espera 50.
+
+- Promedio urgencias: (10 + 15) / 2 = **12,5 min**
+- Promedio generales: (0 + 60 + 65 + 50) / 4 = **43,75 min**
+
+### Comparación con el programa
+
+`node src/simulacion.js` dio el mismo orden (Lola, Toby, Rocky, Max, Mía, Nala), las mismas horas y los mismos promedios (12,50 y 43,75). **Coinciden**, por lo que no hubo error que documentar.
+
+Observación: aunque Lola es "general", se atiende primero porque a las 08:00 es la única que ha llegado; la prioridad solo actúa entre mascotas que ya están en la sala.
