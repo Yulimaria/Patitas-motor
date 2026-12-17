@@ -108,3 +108,40 @@ El programa verificó el historial en cada paso (todo **OK**). El último `rehac
 | `Pila` | LIFO | Pilas de deshacer y rehacer | `apilar` O(1), `desapilar` O(1), `verTope` O(1) |
 | `Editor` | LIFO (2 pilas) | Corrige registros del historial | `agregar` O(1), `eliminar` O(n), `deshacer`/`rehacer` O(n) en el peor caso (buscan en la lista) |
 | `RegistroClinico` | Mapa de listas | Todas las mascotas y sus historiales | `obtener` O(1), `agregarAtencion` O(1) |
+
+---
+
+## MiniReto 9 – El catálogo anidado
+
+El catálogo (`src/catalogo.js`) es un árbol: cada categoría tiene `servicios` y `subcategorias`, que a su vez son categorías. Las funciones están en `src/funcionesCatalogo.js`.
+
+### Diseño antes de programar
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| `contarServicios(cat)` | Categoría sin subcategorías → devuelve `servicios.length` | Llamar `contarServicios` sobre cada subcategoría | Sumar los propios + lo que devuelve cada subcategoría |
+| `listarCatalogo(cat, nivel)` | Categoría sin subcategorías → imprime su nombre y sus servicios y termina | Llamar `listarCatalogo(sub, nivel + 1)` | No devuelve valor: el orden de impresión (primero la categoría, luego sus hijas con más sangría) arma el listado |
+| `profundidad(cat)` | Categoría sin subcategorías → 1 | Llamar `profundidad` sobre cada subcategoría | 1 + el máximo de las subcategorías |
+
+### Agregar "Oftalmología" sin cambiar código
+
+| Medida | Antes | Después |
+|---|---|---|
+| `contarServicios(Patitas)` | 14 | **15** |
+| `contarServicios(Especializada)` | 2 | **3** |
+| `listarCatalogo` | sin Oftalmología | muestra 📁 Oftalmología y su servicio |
+| `profundidad(Patitas)` | 3 | 3 (Oftalmología está en el nivel 2, igual que Dermatología) |
+
+Solo se modificó el dato; ninguna función cambió.
+
+### Traza de `contarServicios(Cirugías)` (`node pruebas/catalogo.js`)
+
+| Paso | Pila de llamadas (base → tope) | Qué pasa |
+|---|---|---|
+| 1 | Cirugías | Cuenta 1 servicio propio |
+| 2 | Cirugías > Esterilización | Sin subcategorías (caso base) → devuelve 4 |
+| 3 | Cirugías | Acumula 1 + 4 = 5 |
+| 4 | Cirugías > Ortopedia | Caso base → devuelve 1 |
+| 5 | Cirugías | Acumula 5 + 1 = 6 y devuelve **6** |
+
+La pila nunca pasa de 2 llamadas porque la rama Cirugías tiene 2 niveles.
