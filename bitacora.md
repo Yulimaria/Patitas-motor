@@ -145,3 +145,38 @@ Solo se modificó el dato; ninguna función cambió.
 | 5 | Cirugías | Acumula 5 + 1 = 6 y devuelve **6** |
 
 La pila nunca pasa de 2 llamadas porque la rama Cirugías tiene 2 niveles.
+
+---
+
+## MiniReto 10 – Rutas y paquetes
+
+Funciones nuevas en `src/funcionesCatalogo.js`; pruebas en `node pruebas/busquedas.js`.
+
+- `buscarServicio`: en cuanto una subcategoría devuelve algo distinto de `null`, hace `return` y no revisa las demás ramas.
+- `rutaDeServicio`: al encontrar el servicio devuelve `[categoría, servicio]` y, al volver de cada llamada, antepone el nombre de la categoría.
+- `precioPaquete`: separa la suma recursiva (`sumaServicios`) del descuento, que se aplica una sola vez.
+- `serviciosEnRango`: filtra los servicios propios y junta los de cada subcategoría.
+
+### Pruebas
+
+| Caso | `buscarServicio` | `rutaDeServicio` |
+|---|---|---|
+| Primer nivel: "Valoración de ingreso" | $30.000 | ["Patitas", "Valoración de ingreso"] |
+| Más profundo: "Gata" | $250.000 | ["Patitas", "Cirugías", "Esterilización", "Gata"] |
+| No existe: "Acupuntura" | null | null |
+
+| Caso | `precioPaquete` | `serviciosEnRango` |
+|---|---|---|
+| Primer nivel | Cirugías: $2.020.000 → **$1.818.000** | 30.000–50.000 → Valoración de ingreso, Consulta general |
+| Más profundo | Esterilización: $970.000 → **$873.000** | 200.000–260.000 → Gata, Perro |
+| Sin resultados / vacío | Especializada (sin servicios propios): $350.000 → $315.000 | 1.000.000–2.000.000 → [] |
+
+### Error más común: aplicar el descuento en cada llamada
+
+Si `precioPaquete` multiplicara por 0,9 en cada nivel, en Cirugías pasaría esto:
+
+- Esterilización: 970.000 × 0,9 = 873.000
+- Ortopedia: 600.000 × 0,9 = 540.000
+- Cirugías: (450.000 + 873.000 + 540.000) × 0,9 = 1.863.000 × 0,9 = **1.676.700**
+
+El valor correcto es 2.020.000 × 0,9 = **1.818.000**. La diferencia (141.300) aparece porque los servicios de las subcategorías reciben el descuento dos veces (0,9 × 0,9 = 0,81, es decir, 19 %). Cuanto más profundo está un servicio, más descuento acumula: en todo el catálogo el error da $2.066.580 en vez de $2.466.000. El descuento es una regla del paquete completo, no de cada nivel; por eso se calcula la suma recursiva primero y se descuenta una sola vez al final.
