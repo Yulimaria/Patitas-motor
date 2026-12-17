@@ -21,19 +21,21 @@ const mascotas = [
     { nombre: "Rocky", especie: "Perro", tutor: "Sofía" },
 ];
 
-/* Atenciones anteriores (historial previo). */
+/* Historiales digitalizados (MiniReto 4). */
 const historialPrevio = {
     Lola: [
-        { motivo: "Vacunación",      fecha: "2026-02-02", veterinario: "Dra. Ríos", costo: 85000 },
-        { motivo: "Control de peso", fecha: "2026-03-15", veterinario: "Dr. Gómez", costo: 40000 },
-        { motivo: "Limpieza dental", fecha: "2026-05-20", veterinario: "Dra. Ríos", costo: 150000 },
+        { motivo: "Vacunación anual",      fecha: "2026-02-02", veterinario: "Dra. Ríos", costo: 85000 },
+        { motivo: "Control de peso",       fecha: "2026-03-15", veterinario: "Dr. Gómez", costo: 40000 },
+        { motivo: "Limpieza dental",       fecha: "2026-05-20", veterinario: "Dra. Ríos", costo: 150000 },
     ],
     Toby: [
-        { motivo: "Desparasitación", fecha: "2026-04-10", veterinario: "Dr. Gómez", costo: 35000 },
-        { motivo: "Vacuna múltiple", fecha: "2026-07-01", veterinario: "Dra. Ríos", costo: 75000 },
+        { motivo: "Consulta por cojera",   fecha: "2026-01-10", veterinario: "Dr. Gómez", costo: 60000 },
+        { motivo: "Radiografía de pata",   fecha: "2026-01-12", veterinario: "Dr. Gómez", costo: 120000 },
+        { motivo: "Vacunación anual",      fecha: "2026-04-05", veterinario: "Dra. Ríos", costo: 85000 },
     ],
     Mía: [
-        { motivo: "Esterilización",  fecha: "2026-06-12", veterinario: "Dra. Ríos", costo: 250000 },
+        { motivo: "Esterilización",        fecha: "2026-02-18", veterinario: "Dra. Ríos", costo: 280000 },
+        { motivo: "Control posquirúrgico", fecha: "2026-02-25", veterinario: "Dra. Ríos", costo: 0 },
     ],
 };
 

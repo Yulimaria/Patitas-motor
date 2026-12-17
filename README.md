@@ -45,7 +45,7 @@ src/
   simulacion.js             Simulación de la mañana con urgencias
 pruebas/
   todo.js                   Pruebas finales (OK / FALLA)
-  editor.js  catalogo.js  busquedas.js  recursion.js  nodos.js
+  registro.js  editor.js  catalogo.js  busquedas.js  recursion.js  nodos.js
 bitacora.md                 Bitácora de los 12 MiniRetos
 ```
 
@@ -64,6 +64,7 @@ Otros comandos:
 ```bash
 node pruebas/todo.js    # pruebas finales (o: npm test)
 node src/simulacion.js  # solo la simulación de la mañana
+node pruebas/registro.js   # historiales, reporte y lista vs arreglo
 node pruebas/editor.js  # secuencia de deshacer/rehacer
 node pruebas/recursion.js  # recursivo vs iterativo y prueba de 100.000 atenciones
 ```

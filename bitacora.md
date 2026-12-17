@@ -22,6 +22,35 @@ Nodo 2                    Nodo3                  null
 
 ---
 
+## MiniReto 4 – Patitas v0.1: historiales completos
+
+Los historiales digitalizados están en `src/dominio/datos.js` y se cargan en el `RegistroClinico` (un mapa nombre → lista enlazada). Prueba: `node pruebas/registro.js`.
+
+### Reporte (recorriendo cada lista)
+
+| Mascota | Atenciones | Costo total | Última atención |
+|---|---|---|---|
+| Lola (gata) | 3 | $275.000 | 20/05 Limpieza dental |
+| Toby (perro) | 3 | $265.000 | 05/04 Vacunación anual |
+| Mía (gata) | 2 | $280.000 | 25/02 Control posquirúrgico |
+| **Total** | **8** | **$820.000** | |
+
+El control posquirúrgico de Mía cuesta $0 y la suma lo trata como un número más; la lista no necesita un caso especial.
+
+### Lista enlazada vs arreglo
+
+| Operación | Lista enlazada | Arreglo |
+|---|---|---|
+| Agregar atención al final | O(1) con `cola` | O(1) amortizado (`push`) |
+| Agregar al inicio | O(1) | O(n) (`unshift` mueve todo) |
+| Ver la atención número k | O(k): hay que recorrer | O(1): acceso por índice |
+| Recorrer para el reporte | O(n) | O(n) |
+| Eliminar del medio | O(n) para encontrarla, O(1) para desenlazar | O(n) porque desplaza los elementos |
+
+Ambas dan el mismo costo total de Toby ($265.000). Para un historial, que casi siempre crece al final y se recorre completo, la lista enlazada es suficiente; el arreglo gana solo cuando se necesita saltar a una posición concreta.
+
+---
+
 ## MiniReto 6 – Urgencias primero
 
 `src/Recepcion.js` tiene dos colas FIFO: `urgencias` y `generales`. `llamarSiguiente()` atiende primero las urgencias y, solo si no hay, las generales.
@@ -200,7 +229,7 @@ Se agregaron a `ListaEnlazada` los métodos `tamanioRecursivo()`, `costoTotalRec
 El auxiliar **primero** se llama con `nodo.siguiente` y **después** imprime su nodo. Cada llamada queda "esperando" en la pila de llamadas de JavaScript hasta que se llega a `null`. Entonces las llamadas terminan en orden inverso (LIFO): la última en entrar (la atención más reciente) es la primera en imprimir. La pila de llamadas hace el trabajo de una pila explícita.
 
 ### Recursivo vs iterativo (`node pruebas/recursion.js`)
-Con los historiales de Lola (3 atenciones), Toby (2) y Mía (1), las versiones recursiva e iterativa dieron el mismo tamaño, el mismo costo total y la misma búsqueda: **todas OK**.
+Con los historiales de Lola (3 atenciones), Toby (3) y Mía (2), las versiones recursiva e iterativa dieron el mismo tamaño, el mismo costo total y la misma búsqueda: **todas OK**.
 
 ### Prueba con 100.000 atenciones
 `tamanio()` (iterativo) devolvió 100000 sin problema, pero `tamanioRecursivo()` falló con:

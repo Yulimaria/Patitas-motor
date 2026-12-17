@@ -35,6 +35,21 @@ class RegistroClinico {
         this.historial(nombre).insertarEn(indice, atencion);
     }
 
+    /* Reporte recorriendo cada lista: atenciones, costo total y última atención. O(total de atenciones). */
+    reporte(nombres = [...this.mascotas.keys()]) {
+        return nombres.map((nombre) => {
+            const m = this.obtener(nombre);
+            const ultima = m.historial.cola ? m.historial.cola.dato : null;
+            return {
+                mascota: m.nombre,
+                especie: m.especie,
+                atenciones: m.historial.tamanio(),
+                costoTotal: m.historial.costoTotal(),
+                ultima: ultima ? `${ultima.fecha} ${ultima.motivo}` : "—",
+            };
+        });
+    }
+
     /* Imprime el historial de las mascotas indicadas (o de todas). */
     imprimirHistoriales(nombres = [...this.mascotas.keys()]) {
         for (const nombre of nombres) {
