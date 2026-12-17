@@ -1,5 +1,5 @@
-const { catalogo } = require("../src/catalogo");
-const f = require("../src/funcionesCatalogo");
+const { catalogo } = require("../src/dominio/catalogo");
+const f = require("../src/dominio/funcionesCatalogo");
 
 const casos = [
     ["primer nivel", "Valoración de ingreso"],

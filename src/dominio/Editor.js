@@ -1,4 +1,4 @@
-const { Pila } = require("./Pila");
+const { Pila } = require("../estructuras/Pila");
 
 /* El Editor envuelve al RegistroClinico. Toda modificación pasa por aquí para poder deshacerla.
    Cada acción es un objeto que describe qué se hizo y cómo revertirlo. */

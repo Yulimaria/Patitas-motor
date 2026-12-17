@@ -1,4 +1,4 @@
-const { Cola } = require("./Cola");
+const { Cola } = require("../estructuras/Cola");
 
 /* Recepción con dos colas FIFO: primero se atienden las urgencias y luego las generales. */
 class Recepcion {

@@ -1,4 +1,4 @@
-const { Nodo} = require("../src/Nodo"); /* importamos la clase nodo y el arreglo Blue desde el archivo Nodo.js */
+const { Nodo} = require("../src/estructuras/Nodo"); /* importamos la clase nodo y el arreglo Blue desde el archivo Nodo.js */
 
 const atencion1 = {
     motivo: "Vacunación",

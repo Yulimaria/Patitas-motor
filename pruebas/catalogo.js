@@ -1,5 +1,5 @@
-const { catalogo } = require("../src/catalogo");
-const { contarServicios, listarCatalogo, profundidad } = require("../src/funcionesCatalogo");
+const { catalogo } = require("../src/dominio/catalogo");
+const { contarServicios, listarCatalogo, profundidad } = require("../src/dominio/funcionesCatalogo");
 
 console.log("===== CATÁLOGO =====");
 listarCatalogo(catalogo);

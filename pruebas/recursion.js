@@ -1,5 +1,5 @@
-const { ListaEnlazada } = require("../src/ListaEnlazada");
-const { historialPrevio } = require("../src/datos");
+const { ListaEnlazada } = require("../src/estructuras/ListaEnlazada");
+const { historialPrevio } = require("../src/dominio/datos");
 
 /* 1. Comparación recursivo vs iterativo con Lola, Toby y Mía */
 console.log("===== Recursivo vs iterativo =====");

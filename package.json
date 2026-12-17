@@ -1,0 +1,13 @@
+{
+  "name": "patitas-motor",
+  "version": "1.0.0",
+  "description": "Motor de estructuras de datos para la veterinaria Patitas",
+  "main": "demo.js",
+  "scripts": {
+    "start": "node demo.js",
+    "simulacion": "node src/simulacion.js",
+    "test": "node pruebas/todo.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "ISC"
+}

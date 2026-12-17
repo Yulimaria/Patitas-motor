@@ -221,3 +221,28 @@ Cada llamada recursiva ocupa un marco en la pila de llamadas mientras espera a l
 | `imprimirAlReves()` | Recursiva | Es la más clara y los historiales reales de una mascota son cortos (decenas de atenciones); si creciera mucho, se cambiaría por una versión con `Pila` |
 
 Las versiones recursivas se mantienen en el código con fines didácticos y para comprobar resultados.
+
+---
+
+## MiniReto 12 – Patitas v1.0: cierre
+
+Se organizó `src/` en `estructuras/` (Nodo, ListaEnlazada, Cola, Pila) y `dominio/` (RegistroClinico, Recepcion, Editor, catálogo), se creó `demo.js` con las 5 secciones y `pruebas/todo.js` con 29 pruebas (casos normales y borde): **29 OK, 0 FALLA**. El repositorio se verificó clonándolo desde cero y ejecutando la demostración y las pruebas.
+
+### Resumen de lo construido
+
+| MiniReto | Qué construí | Estructura elegida y por qué |
+|---|---|---|
+| 1. La consulta cero | Clase `Nodo` y recorrido de una cadena de nodos | Nodo: un dato y una referencia; es la pieza de todo lo demás |
+| 2. Historial como lista | `ListaEnlazada` con cabeza y cola | Lista enlazada: insertar al final en O(1) gracias a `cola`, y el historial crece sin tamaño fijo |
+| 3. Corregir el historial | Búsqueda, inserción y eliminación seguras | La misma lista: buscar y eliminar devuelven `null` si no encuentran, en lugar de fallar |
+| 4. Patitas v0.1 | `RegistroClinico` y reporte | Un mapa de nombre → lista: acceso directo a la mascota y su historial en orden |
+| 5. La sala de espera | `Cola` | Cola FIFO: el orden de llegada es justo y encolar/desencolar son O(1) |
+| 6. Urgencias primero | `Recepcion` y simulación por tiempo | Dos colas: una prioridad simple sin perder el orden de llegada dentro de cada tipo |
+| 7. Deshacer y rehacer | `Pila` y `Editor` | Pila LIFO: lo último que se hizo es lo primero que se deshace |
+| 8. Patitas v0.2 | Simulación completa con editor y validación de sala vacía | Integración: cola para atender, pila para corregir, lista para registrar |
+| 9. Catálogo anidado | Recursión sobre la jerarquía | Árbol + recursión: el catálogo tiene profundidad variable, y la recursión se adapta sin cambiar código |
+| 10. Rutas y paquetes | Búsqueda, ruta, paquete y rango | Recursión con corte temprano; suma separada del descuento |
+| 11. Historial recursivo | Versiones recursivas de la lista | Oficiales las iterativas (memoria O(1), no desbordan); recursiva solo `imprimirAlReves` |
+| 12. Patitas v1.0 | Demo, carpetas, pruebas, documentación | Producto final organizado y verificable |
+
+**Aprendizaje principal:** cada problema pedía una estructura distinta. El orden de llegada pide una cola, corregir lo último pide una pila, un registro en secuencia pide una lista y una jerarquía pide recursión.

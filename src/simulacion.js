@@ -1,7 +1,7 @@
-const { Recepcion } = require("./Recepcion");
-const { RegistroClinico } = require("./RegistroClinico");
-const { Editor } = require("./Editor");
-const { llegadasManiana, mascotas, historialPrevio } = require("./datos");
+const { Recepcion } = require("./dominio/Recepcion");
+const { RegistroClinico } = require("./dominio/RegistroClinico");
+const { Editor } = require("./dominio/Editor");
+const { llegadasManiana, mascotas, historialPrevio } = require("./dominio/datos");
 
 /* ---------- Utilidades de hora ---------- */
 const aMinutos = (hora) => {

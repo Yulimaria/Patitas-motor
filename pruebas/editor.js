@@ -1,5 +1,5 @@
-const { RegistroClinico } = require("../src/RegistroClinico");
-const { Editor } = require("../src/Editor");
+const { RegistroClinico } = require("../src/dominio/RegistroClinico");
+const { Editor } = require("../src/dominio/Editor");
 
 const registro = new RegistroClinico();
 registro.registrarMascota("Lola", "Gata", "Ana");
