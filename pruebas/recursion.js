@@ -25,9 +25,12 @@ for (const nombre of ["Lola", "Toby", "Mía"]) {
 console.log(fallas === 0 ? "\nTodas coinciden: OK" : `\n${fallas} FALLA(S)`);
 
 /* 2. Lista de 100.000 atenciones */
-console.log("\n===== 100.000 atenciones =====");
+console.log("\n===== 10.000 atenciones =====");
 const grande = new ListaEnlazada();
-for (let i = 0; i < 100000; i++) grande.agregarAlFinal({ motivo: `Atención ${i}`, fecha: "2026-12-17", costo: 1000 });
+for (let i = 0; i < 100000; i++) grande.agregarAlFinal({
+    motivo: `atencion
+    ${i}`, fecha: "2026-12-17", costo: 1000
+});
 console.log(`tamanio() iterativo: ${grande.tamanio()}`);
 console.log(`costoTotal() iterativo: ${grande.costoTotal()}`);
 try {
