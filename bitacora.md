@@ -1,14 +1,9 @@
 **Experimento: pérdida de un enlace en una lista enlazada**
-
-Inicialmente, los tres nodos estaban conectados en orden cronológico: Nodo 1 → Nodo 2 → Nodo 3 → null.
-
-Después asigné `null` a la propiedad `siguiente` del primer nodo.
-
-Como resultado, el recorrido comenzó en el primer nodo, imprimió la atención de vacunación y terminó porque encontró `null`.
-
+Inicialmente, los tres nodos estaban en ordn cronológico: nodo 1 -> nodo 2 -> nodo 3  -> null
+despues asigne `null` a la propiedad `siguiente` del primer nodo.
+como resultado, el recorrido comenzo en el primer nodo, imprimio la atencion de vacunacion y termino porque encontro `null` 
 Los nodos 2 y 3 continuaron existiendo, pero dejaron de ser accesibles desde la cabeza de la lista.
-
-**Conclusión:** las referencias son fundamentales en una lista enlazada porque permiten conectar y recorrer los nodos.
+**Conclusion** las referencias son fundamentales en una lista enlazada porque permiten conectar y recorrer los nodos.
 
 Lista enlazada de Lola
 cabeza
@@ -35,8 +30,7 @@ Los historiales digitalizados están en `src/dominio/datos.js` y se cargan en el
 | Mía (gata) | 2 | $280.000 | 25/02 Control posquirúrgico |
 | **Total** | **8** | **$820.000** | |
 
-El control posquirúrgico de Mía cuesta $0 y la suma lo trata como un número más; la lista no necesita un caso especial.
-
+El control posquirurgico de Mía cuesta $0 y la suma lo trata como un número más; la lista no necesita un caso especial.
 ### Lista enlazada vs arreglo
 
 | Operación | Lista enlazada | Arreglo |
@@ -47,7 +41,7 @@ El control posquirúrgico de Mía cuesta $0 y la suma lo trata como un número m
 | Recorrer para el reporte | O(n) | O(n) |
 | Eliminar del medio | O(n) para encontrarla, O(1) para desenlazar | O(n) porque desplaza los elementos |
 
-Ambas dan el mismo costo total de Toby ($265.000). Para un historial, que casi siempre crece al final y se recorre completo, la lista enlazada es suficiente; el arreglo gana solo cuando se necesita saltar a una posición concreta.
+Ambas dan el mismo costo toal de Toby ($265.000). para un historial, que casi siempre crece al final y se recorre completo, la lista enlazada es suficiente; el arreglo gana solo cuando se necesita saltar una posicion concreta.
 
 ---
 
@@ -91,7 +85,7 @@ Regla: solo se puede atender a quien ya llegó.
 `node src/simulacion.js` dio el mismo orden (Toby, Luna, Kira, Rocky, Max, Simón, Nala), las mismas horas y los mismos promedios (8,33 y 58,75). **Coinciden**, por lo que no hubo error que documentar.
 
 Observaciones:
-- Toby es "general", pero se atiende primero porque a las 8:00 es el único que ha llegado: la prioridad solo actúa entre mascotas que ya están en la sala.
+- Toby es "general", pero se aiende primero porque a las 8:00 es el único que ha llegado: la prioridad solo actúa entre mascotas que ya están en la sala.
 - Rocky llega a las 9:00, el mismo minuto en que el consultorio queda libre. El programa primero registra las llegadas de ese minuto y luego llama al siguiente, así que Rocky entra sin esperar. Si se llamara antes de registrar la llegada, habría entrado Max: el orden de esos dos pasos importa.
 - La política tiene un costo: las consultas generales esperan en promedio 58,75 min, siete veces más que las urgencias.
 
